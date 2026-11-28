@@ -35,8 +35,8 @@ cell 1: link to previous word
 cell 2: length of name
 cell 3...n: name
 cell n+1: opcode or address to a word
-cell n+2...last-1: same as above
-last: 0
+cell n+2...last-1: same as above.
+last cell: 0
 - if length < 0 --> immediate name
 - if number --> code 10 (lit) precedes it
 - any number, byte, or character occupies a 32-bit cell
