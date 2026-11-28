@@ -28,6 +28,16 @@ The first section consists of the Java core, 14 primitives (implemented in JS), 
 If a primitive is entered, it is executed immediately; if a word is defined, a list of words is created, ending with `;`. When that word is subsequently executed, the list is processed one item at a time. Data is read from and written to memory, starting at address 0.
 Section 2 is built upon these initial words:
 The dictionary and internal variables are manually constructed, memory locations are defined, and the structure for words is established. A set of approximately 35–40 words—ranging from `dup`, `if`, `then`, and `begin` to `word` and `find`—is created; these are written in Forth but run on the Java engine. The `:` and `;` operators are also redefined to function within the Forth dictionary.
+Word structure:
+cell 1: link to previous word
+cell 2: length of name
+cell 3...n: name
+cell n+1: opcode or address to a word
+cell n+2...last-1: same as above
+last: 0
+- if length < 0 --> immediate name
+- if number --> code 10 (lit) precedes it
+- any number, byte, or character occupies a 32-bit cell
 Section 3:
 From the REPL onward, all words belong to the Forth dictionary, and both the internal and external interpreters operate in pure Forth. Additional words—such as `for`, `next`, `postpone`, `defer`, `create`, and `does>`—are added, allowing for unlimited expansion.
 The goal was to have a Forth written entirely in Forth, except for a core of 14 primitives written in JS.
