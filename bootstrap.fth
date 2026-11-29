@@ -598,13 +598,13 @@ here 2 - 1461 ! ( XT exacte del r> del nucli )
 
 \ EXEMPLES
 
-: enter key dup emit 13 = 0 ?branch 10 emit ;
-: for >r ;
-: next r> 1 - dup >r 0= ;
-: test for 42 emit 10 emit next 1 ?branch ;
-: bucle for r@ next 1 ?branch 10 emit ;
-: i r@ ;
-: suma for i + next 1 ?branch . ;
+\ : enter key dup emit 13 = 0 ?branch 10 emit ;
+\ : for >r ;
+\ : next r> 1 - dup >r 0= ;
+\ : test for 42 emit 10 emit next 1 ?branch ;
+\ : bucle for r@ next 1 ?branch 10 emit ;
+\ : i r@ ;
+\ : suma for i + next 1 ?branch . ;
 \ : testif
 \    dup 0=
 \    if
